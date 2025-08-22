@@ -1,0 +1,34 @@
+services:
+  app:
+    # Image officielle Node.js 22 Alpine (légère)
+    image: node:22-alpine
+
+    # Dossier de travail dans le container
+    working_dir: /app
+
+    # Ports exposés : 3000 (Next.js)
+    ports:
+      - "3000:3000"
+
+    # Volumes
+    volumes:
+      # Monte ton code local dans le container (hot reload)
+      - .:/app
+      # Volume séparé pour node_modules (évite problèmes Windows/OneDrive)
+      - app-node-modules:/app/node_modules
+
+    # Variables d'environnement
+    environment:
+      - NODE_ENV=development
+      - WATCHPACK_POLLING=true  # hot reload fiable sur Windows/OneDrive
+
+    # Permet d'avoir un terminal interactif
+    tty: true
+    stdin_open: true
+
+    # Commande à exécuter automatiquement au démarrage
+    command: npm run dev
+
+volumes:
+  # Volume pour node_modules
+  app-node-modules:
